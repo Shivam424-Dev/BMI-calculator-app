@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Calculator</title>
+</head>
+<body>
+    <h1>BMI CALCULATOR</h1>
+    <div class="container">
+<div class="box">
+    <label for="weight">weight</label>
+    <input type="number" id="weight" class="box-input" placeholder="kg">
+    <select id="weight-unit" class="box-select">
+            <option value="kg">kg</option>
+            <option value="lb">lb</option>
+            <option value="pound">pound</option>
+        </select>
+</div>
+<div class="box">
+        <label for="Height">Height</label>
+        <input type="number" id="height" class="box-input" placeholder="cm">
+           <select id="height-unit" class="box-select">
+            <option value="cm">cm</option>
+            <option value="m">m</option>
+            <option value="inch">inch</option>
+            <option value="ft">ft</option>
+        </select>
+</div>
+<button>CALCULATE</button>
+    </div>
+    <div id="result" class="result">Your BMI will appear here.</div>
+</body>
+<style>
+    body{
+        background: linear-gradient(to bottom, orange,white,green);
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        justify-content: center;
+        align-items: center;
+        margin: 0;
+        
+    }
+  
+    h1{
+        font-size:50px;
+        font-weight: bolder;
+    }
+    .container{
+        background-color:rgb(188, 250, 45);
+        border-radius: 10px;
+        border-style: solid;
+        border-width: 5px;
+        border-color: black;
+        display: flex;
+        flex-direction: column;
+        height: 400px;
+        width: 500px;
+        justify-content: center;
+        align-items: center;
+          row-gap: 50px;
+    }
+  .container {
+    position: relative;
+    z-index: 1;
+    /* ...existing code... */
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    top: -18px;
+    left: -18px;
+    right: -18px;
+    bottom: -18px;
+    z-index: -1;
+    border-radius: 50px;
+    background: linear-gradient(120deg, #ff9800, #19f7f7, #4caf50, #ff9800);
+    background-size: 300% 300%;
+    filter: blur(16px);
+    opacity: 0.7;
+    animation: glowMove 3s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes glowMove {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+    .box{
+        background-color: white;
+        color: rgb(248, 78, 11);
+        margin-top: 5px;
+        height: 30px;
+        width: 265px;
+        border-radius: 5px 0 0 5px;
+        align-items: center;
+        justify-content: start;
+        display: flex;
+        padding: 0 15px;
+        gap: 10px;
+    }
+    .box-label {
+    flex: 1;
+    font-weight: bold;
+}
+.box-input {
+    flex: 2;
+    height: 25px;
+    border: none;
+    border-radius: 3px ;
+    padding: 0 8px;
+    font-size: 16px;
+    outline: none;
+    background: #f0f0f0;
+    color: #333;
+}
+.box-input:focus {
+    background: #e0e0e0;
+}
+    .box-content{
+     display: none;
+    }
+    .box:hover .box-content{
+        transform: translateY(-15px);
+        transition: 0.2s;
+    }
+    .box-select {
+    height: 30px;
+    border-radius: 0 5px 5px 0;
+    border: 1px solid #ccc;
+    background: #f0f0f0;
+    color: #333;
+    font-size: 15px;
+    padding: 0 6px;
+    margin-left: 5px;
+}
+    button{
+        height: 35px;
+        font-size: large;
+        background-color: green;
+        color: orange;
+        border-radius:5px;
+        cursor: pointer;
+    }
+    .result {
+    margin-top: 30px;
+    background: #f82e2e;
+    color: #222;
+    font-size: 1.3em;
+    padding: 18px 0;
+    width: 350px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border: 2px solid #19f7f7;
+    font-weight: bold;
+}
+</style>
+<script>
+document.querySelector('button').onclick = function() {
+    // Get values
+    let weight = parseFloat(document.getElementById('weight').value);
+    let weightUnit = document.getElementById('weight-unit').value;
+    let height = parseFloat(document.getElementById('height').value);
+    let heightUnit = document.getElementById('height-unit').value;
+    let resultBox = document.getElementById('result');
+
+    // Validate input
+    if (isNaN(weight) || isNaN(height) || weight <= 0 || height <= 0) {
+        resultBox.textContent = "Please enter valid weight and height.";
+        resultBox.style.color = "blue";
+        return;
+    }
+
+    // Convert weight to kg
+    if (weightUnit === "lb" || weightUnit === "pound") {
+        weight = weight * 0.453592;
+    }
+
+    // Convert height to meters
+    if (heightUnit === "cm") {
+        height = height / 100;
+    } else if (heightUnit === "inch") {
+        height = height * 0.0254;
+    } else if (heightUnit === "ft") {
+        height = height * 0.3048;
+    } // if "m", do nothing
+
+    // Calculate BMI
+    let bmi = weight / (height * height);
+    let category = "";
+    if (bmi < 18.5) category = "Underweight";
+    else if (bmi < 25) category = "Normal weight";
+    else if (bmi < 30) category = "Overweight";
+    else category = "Obese";
+
+    
+    // Calculate healthy weight range in kg
+    let minHealthyWeight = 18.5 * height * height;
+    let maxHealthyWeight = 24.9 * height * height;
+
+    // Calculate how much to gain or lose
+    let advice = "";
+    if (bmi < 18.5) {
+        let toGain = minHealthyWeight - weight;
+        advice = `You should gain at least <b>${toGain.toFixed(1)} kg</b> to reach a healthy BMI.`;
+    } else if (bmi > 24.9) {
+        let toLose = weight - maxHealthyWeight;
+        advice = `You should lose at least <b>${toLose.toFixed(1)} kg</b> to reach a healthy BMI.`;
+    } else {
+        advice = "You are in the healthy weight range!";
+    }
+
+    // Show result
+    resultBox.innerHTML = `Your BMI is <b>${bmi.toFixed(2)}</b> <br>Category: <span style="color:green">${category}</span>
+    <br>
+    <span style="color:#222">${advice}</span>`;
+    resultBox.style.color = "#222";
+};
+</script>
+</html>
